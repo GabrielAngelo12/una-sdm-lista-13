@@ -12,6 +12,5 @@ namespace AmericanAirlinesApi.Models
         public int VooId {get; set;}
         public string NomePassageiro {get; set;}
         public string Assento {get; set;}
-
     }
 }

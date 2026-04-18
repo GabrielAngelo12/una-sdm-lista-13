@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AmericanAirlinesApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4c0ffaac5277a5a21b05b9739b6639c872e244b1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c325e1ec77dc9d15c21ea9b43f6e0b48772a9d49")]
 [assembly: System.Reflection.AssemblyProductAttribute("AmericanAirlinesApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AmericanAirlinesApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

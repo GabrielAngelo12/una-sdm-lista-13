@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using AmericanAirlinesApi.Data;
 using AmericanAirlinesApi.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AmericanAirlinesApi.Controllers
 {
@@ -19,10 +20,24 @@ namespace AmericanAirlinesApi.Controllers
         [HttpPost]
         public IActionResult Post(Reserva reserva)
         {
-            
-            var aeronaveExiste = _context.Voos.Any(a => a.Id == voo.AeronaveId);
+            var capacidadePassageiros = _context.Aeronaves.Where(a => a.Id == reserva.VooId).Select(a => a.CapacidadedePassageiros).FirstOrDefault();
+            var numeroReserva = _context.Reservas.Any(a => a.Id == reserva.VooId);
+            var valorPassagem = 0m;
+
+           if(capacidadePassageiros == 0)
+                return BadRequest("Voo lotado. Não é possível realizar novas reservas.");
+
+            if (reserva.Assento.EndsWith("A") || reserva.Assento.EndsWith("F"))
+            {
+                valorPassagem += 50m;
+                Console.WriteLine(" Assento na janela reservado com sucesso!");
+            }
 
 
+            _context.Reservas.Add(reserva);
+            _context.SaveChanges();
+
+            return Ok(reserva);
         }
 
         

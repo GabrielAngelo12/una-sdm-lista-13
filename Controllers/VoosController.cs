@@ -11,7 +11,7 @@ namespace AmericanAirlinesApi.Controllers
 {
 
     [ApiController]
-    [Route ("api/voos[controller]")]
+    [Route ("api/voos")]
 
     public class VoosController : ControllerBase
     {
@@ -22,7 +22,7 @@ namespace AmericanAirlinesApi.Controllers
         [HttpPost]
         public IActionResult Post(Voo voo)
         {
-            var aeronaveExiste = _context.Voos.Any(a => a.Id == voo.AeronaveId);
+            var aeronaveExiste = _context.Aeronaves.Any(a => a.Id == voo.AeronaveId);
             var status = _context.Voos.Any(v => v.AeronaveId == voo.AeronaveId && v.Status == "Em Voo");
 
             if(aeronaveExiste == false)
